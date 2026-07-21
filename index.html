@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Museum Heist: a resource constraint game for History of Video Games students..">
+  <title>Museum Heist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hero">
+      <p class="eyebrow">CS 1500 · History of Video Games - Resource Tradeoff</p>
+      <h1>Museum Heist</h1>
+      <p class="intro">
+        This is a game where you try to figure out the optimal set of items to 'collect' from the museum. Your team can take down the alarm system for <strong>20 minutes</strong> which means you have to choose carefully which items will give the most value in the shortest amount of time. Your bag also has a limited capacity only <strong>25 kg</strong>. Choose the most valuable collection you can escape with.
+      </p>
+    </header>
+
+    <section class="status-panel" aria-label="Current heist status">
+      <div class="status-card">
+        <span class="status-label">Value</span>
+        <strong id="total-value">$0</strong>
+      </div>
+      <div class="status-card">
+        <span class="status-label">Weight</span>
+        <strong><span id="total-weight">0</span> / <span id="weight-limit">25</span> kg</strong>
+        <div class="meter" aria-hidden="true"><div id="weight-meter" class="meter-fill"></div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-label">Time</span>
+        <strong><span id="total-time">0</span> / <span id="time-limit">20</span> min</strong>
+        <div class="meter" aria-hidden="true"><div id="time-meter" class="meter-fill"></div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-label">Artifacts</span>
+        <strong id="item-count">0</strong>
+      </div>
+    </section>
+
+    <section class="instructions">
+      <h2>Your objective</h2>
+      <p>Select artifacts by clicking their cards. You may change your choices until you submit the heist.</p>
+      <p id="constraint-message" class="constraint-message" aria-live="polite">Your plan is currently valid.</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Artifacts</h2>
+        <button id="clear-button" class="secondary-button" type="button">Clear choices</button>
+      </div>
+      <div id="artifact-grid" class="artifact-grid"></div>
+    </section>
+
+    <section class="action-panel">
+      <button id="submit-button" class="primary-button" type="button">Make the heist</button>
+    </section>
+
+    <section id="result-panel" class="result-panel hidden" aria-live="polite">
+      <h2 id="result-title">Heist result</h2>
+      <p id="result-message"></p>
+      <div id="result-details" class="result-details"></div>
+    </section>
+
+    <footer>
+      <p>Every choice consumes limited resources. That is the point.</p>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

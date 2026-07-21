@@ -1,0 +1,13 @@
+{
+  "name": "museum-heist-game",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A fixed resource-constraint optimization game for CS 1500.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
